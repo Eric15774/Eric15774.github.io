@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Whole person wellness check</title>
+<style>
+:root {
+  --teal: #00b894; --teal-bg: #e8f8f4; --teal-dark: #007a63;
+  --coral: #f47230; --coral-bg: #fef0e8; --coral-dark: #b8521e;
+  --blue: #257de0; --blue-bg: #e6f1fb; --blue-dark: #1757ac;
+  --purple: #6a4ce2; --purple-bg: #eeedfe; --purple-dark: #3c3489;
+  --surface: #ffffff; --surface-alt: #f7f7f5;
+  --text-1: #191919; --text-2: #555555; --text-3: #888888;
+  --border: #e0e0dc;
+  --radius: 12px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --teal-bg: #0a2e26; --teal-dark: #3edbb8;
+    --coral-bg: #2e1a0f; --coral-dark: #f9a070;
+    --blue-bg: #0c1f36; --blue-dark: #6aabf1;
+    --purple-bg: #1a1540; --purple-dark: #b0a0f5;
+    --surface: #1a1a1a; --surface-alt: #222220;
+    --text-1: #efefef; --text-2: #aaaaaa; --text-3: #777777;
+    --border: #333330;
+  }
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: var(--surface); color: var(--text-1);
+  line-height: 1.6; max-width: 640px; margin: 0 auto;
+  padding: 24px 20px 60px;
+}
+h1 { font-size: 22px; font-weight: 500; margin-bottom: 4px; }
+.subtitle { font-size: 15px; color: var(--text-2); margin-bottom: 32px; }
+
+/* Sections */
+.section { margin-bottom: 32px; }
+.section-header {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 16px; padding-bottom: 8px;
+  border-bottom: 2px solid var(--border);
+}
+.section-dot {
+  width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0;
+}
+.section-title { font-size: 17px; font-weight: 500; }
+.section-label { font-size: 13px; color: var(--text-3); }
+
+.physical .section-dot { background: var(--teal); }
+.physical .section-header { border-color: var(--teal); }
+.emotional .section-dot { background: var(--coral); }
+.emotional .section-header { border-color: var(--coral); }
+.intellectual .section-dot { background: var(--blue); }
+.intellectual .section-header { border-color: var(--blue); }
+.spiritual .section-dot { background: var(--purple); }
+.spiritual .section-header { border-color: var(--purple); }
+
+/* Questions */
+.question { margin-bottom: 20px; }
+.question-text { font-size: 15px; margin-bottom: 10px; color: var(--text-1); }
+.options { display: flex; gap: 6px; flex-wrap: wrap; }
+.option {
+  font-size: 13px; padding: 6px 14px; border-radius: 20px;
+  border: 1.5px solid var(--border); background: var(--surface);
+  color: var(--text-2); cursor: pointer; transition: all 0.15s;
+  font-family: inherit; line-height: 1.4;
+}
+.option:hover { border-color: var(--text-3); color: var(--text-1); }
+
+.physical .option.selected { background: var(--teal-bg); border-color: var(--teal); color: var(--teal-dark); }
+.emotional .option.selected { background: var(--coral-bg); border-color: var(--coral); color: var(--coral-dark); }
+.intellectual .option.selected { background: var(--blue-bg); border-color: var(--blue); color: var(--blue-dark); }
+.spiritual .option.selected { background: var(--purple-bg); border-color: var(--purple); color: var(--purple-dark); }
+
+/* Results button */
+.results-btn {
+  display: block; width: 100%; padding: 14px; border: none;
+  border-radius: var(--radius); font-size: 16px; font-weight: 500;
+  font-family: inherit; cursor: pointer;
+  background: var(--text-1); color: var(--surface);
+  transition: opacity 0.15s;
+}
+.results-btn:hover { opacity: 0.85; }
+.results-btn:disabled { opacity: 0.35; cursor: default; }
+
+/* Results panel */
+#results { display: none; margin-top: 40px; }
+#results.visible { display: block; }
+.results-title { font-size: 20px; font-weight: 500; margin-bottom: 24px; }
+
+.continuum { margin-bottom: 28px; }
+.continuum-label {
+  display: flex; justify-content: space-between; align-items: baseline;
+  margin-bottom: 6px;
+}
+.continuum-name { font-size: 15px; font-weight: 500; }
+.continuum-score { font-size: 13px; color: var(--text-3); }
+.track {
+  height: 10px; border-radius: 5px; background: var(--surface-alt);
+  border: 1px solid var(--border); position: relative; overflow: visible;
+}
+.fill { height: 100%; border-radius: 5px 0 0 5px; transition: width 0.6s ease; }
+.marker {
+  position: absolute; top: 50%; width: 20px; height: 20px;
+  border-radius: 50%; border: 2.5px solid var(--surface);
+  transform: translate(-50%, -50%); transition: left 0.6s ease;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+}
+.physical .fill, .physical .marker { background: var(--teal); }
+.emotional .fill, .emotional .marker { background: var(--coral); }
+.intellectual .fill, .intellectual .marker { background: var(--blue); }
+.spiritual .fill, .spiritual .marker { background: var(--purple); }
+
+.range-labels {
+  display: flex; justify-content: space-between;
+  font-size: 11px; color: var(--text-3); margin-top: 4px;
+}
+
+/* Suggestions */
+.suggestions { margin-top: 36px; }
+.suggestions-title { font-size: 17px; font-weight: 500; margin-bottom: 16px; }
+.suggestion-card {
+  padding: 16px; border-radius: var(--radius);
+  border: 1px solid var(--border); margin-bottom: 12px;
+}
+.suggestion-card h3 {
+  font-size: 15px; font-weight: 500; margin-bottom: 6px;
+}
+.suggestion-card p { font-size: 14px; color: var(--text-2); }
+.suggestion-card.physical { border-left: 3px solid var(--teal); }
+.suggestion-card.emotional { border-left: 3px solid var(--coral); }
+.suggestion-card.intellectual { border-left: 3px solid var(--blue); }
+.suggestion-card.spiritual { border-left: 3px solid var(--purple); }
+
+.balanced-msg {
+  padding: 20px; border-radius: var(--radius);
+  background: var(--surface-alt); text-align: center;
+  font-size: 15px; color: var(--text-2);
+}
+
+.restart-btn {
+  display: block; width: 100%; padding: 12px; margin-top: 32px;
+  border: 1.5px solid var(--border); border-radius: var(--radius);
+  font-size: 15px; font-family: inherit; cursor: pointer;
+  background: var(--surface); color: var(--text-2);
+}
+.restart-btn:hover { border-color: var(--text-3); color: var(--text-1); }
+</style>
+</head>
+<body>
+
+<h1>Whole person wellness check</h1>
+<p class="subtitle">Every person has four dimensions. You can neglect any of them, but you can't opt out of having them. This quick check helps you see where you're thriving and where you might be running on empty.</p>
+
+<div id="quiz"></div>
+<button class="results-btn" id="showResults" disabled onclick="showResults()">See my results</button>
+<div id="results"></div>
+
+<script>
+const questions = {
+  physical: {
+    label: "The body",
+    items: [
+      { q: "How often do you intentionally move your body (walk, exercise, stretch)?", opts: ["Daily","A few times a week","Rarely","Almost never"] },
+      { q: "How would you describe your sleep most nights?", opts: ["Restful and consistent","Decent, some off nights","Irregular or insufficient","Chronically poor"] },
+      { q: "How intentional are you about what you eat?", opts: ["Very -- I think about fuel","Mostly good, some junk","I eat whatever's easy","I don't think about it"] },
+      { q: "When was your last routine health checkup?", opts: ["Within the past year","1-2 years ago","3+ years ago","I can't remember"] }
+    ]
+  },
+  emotional: {
+    label: "The heart",
+    items: [
+      { q: "Do you have someone you can be completely honest with about how you're really doing?", opts: ["Yes, more than one","One person","Sort of, but it's surface level","Not really"] },
+      { q: "When something upsets you, what do you typically do?", opts: ["Process it -- talk, journal, reflect","Sit with it a while, then move on","Push through and ignore it","Stuff it down or numb out"] },
+      { q: "How often do you feel genuinely known by the people around you?", opts: ["Often","Sometimes","Rarely","I keep people at a distance"] },
+      { q: "How comfortable are you asking for help?", opts: ["Very -- I do it when I need to","I can, but I hesitate","I avoid it unless I'm desperate","I almost never ask"] }
+    ]
+  },
+  intellectual: {
+    label: "The mind",
+    items: [
+      { q: "When was the last time you learned something just because you were curious?", opts: ["This week","This month","A while ago","I can't remember"] },
+      { q: "How often do you read, listen to, or watch something that challenges your thinking?", opts: ["Regularly","Occasionally","Rarely","I stick to what's comfortable"] },
+      { q: "Do you enjoy conversations where someone disagrees with you?", opts: ["Yes, it sharpens me","I can handle it","It's uncomfortable","I avoid them"] },
+      { q: "How engaged is your mind in your daily work or routine?", opts: ["Very -- I'm solving problems","Somewhat -- it's steady","It's mostly autopilot","Completely checked out"] }
+    ]
+  },
+  spiritual: {
+    label: "The soul",
+    items: [
+      { q: "How often do you think about questions bigger than your daily routine -- purpose, meaning, what matters?", opts: ["Often","Sometimes","Rarely","Never"] },
+      { q: "Do you have any regular practice that connects you to something beyond yourself (prayer, meditation, nature, service)?", opts: ["Yes, it's part of my rhythm","Occasionally","I used to","Not at all"] },
+      { q: "When life gets hard, do you have a framework for making sense of suffering?", opts: ["Yes, and it helps","I have something loose","I mostly just push through","I don't think about it"] },
+      { q: "How connected do you feel to a sense of purpose in your life right now?", opts: ["Strongly","Moderately","Loosely","Not at all"] }
+    ]
+  }
+};
+
+const suggestions = {
+  physical: [
+    { title: "Start with a 10-minute walk", text: "You don't need a gym membership. Walk around the block after dinner tonight. Movement is the simplest reset for your body and your head." },
+    { title: "Pick one meal to upgrade", text: "Don't overhaul your diet. Just pick one meal -- breakfast is usually easiest -- and make it intentional for a week. See how it feels." },
+    { title: "Set a sleep anchor", text: "Pick a consistent wake-up time, even on weekends. Your body will start building a rhythm around it. Everything else gets easier from there." }
+  ],
+  emotional: [
+    { title: "Name it to tame it", text: "Next time you feel something strongly, pause and name the emotion out loud. Angry. Anxious. Sad. Lonely. Naming it takes away some of its power." },
+    { title: "Reach out to one person", text: "Think of one person you trust. Send them a message this week that goes past 'I'm fine.' It doesn't have to be dramatic -- just honest." },
+    { title: "Let someone help you", text: "The next time you need something, ask. It feels vulnerable, but it's how connection actually works. People want to help more than you think." }
+  ],
+  intellectual: [
+    { title: "Feed your curiosity", text: "Pick one thing you've wondered about and spend 20 minutes exploring it. A podcast, a video, an article. The topic doesn't matter. The curiosity does." },
+    { title: "Read something you disagree with", text: "Find an opinion piece on the other side of something you believe. Read it to understand, not to argue. It'll sharpen your thinking either way." },
+    { title: "Have a real conversation", text: "Find someone who thinks differently than you and ask them why. Not to debate -- to learn. The best thinking happens out loud with other people." }
+  ],
+  spiritual: [
+    { title: "Sit with the big questions", text: "Take 10 quiet minutes this week. No phone, no task. Just ask yourself: what do I believe matters? You don't need an answer. The question itself is the work." },
+    { title: "Try gratitude or reflection", text: "Before bed, name three things from the day that mattered. Not achievements -- moments. This isn't about religion. It's about paying attention to your life." },
+    { title: "Do something for someone else", text: "Service pulls you out of yourself. It doesn't need to be big. Hold a door. Buy someone's coffee. Help a neighbor. Watch what it does inside you." },
+    { title: "Spend time in nature", text: "Go somewhere without a screen and just be there. A park, a trail, your backyard at dusk. Most people who say they aren't spiritual have just never been still long enough to notice." }
+  ]
+};
+
+let answers = {};
+
+function render() {
+  const quiz = document.getElementById('quiz');
+  let html = '';
+  for (const [dim, data] of Object.entries(questions)) {
+    html += `<div class="section ${dim}">
+      <div class="section-header">
+        <div class="section-dot"></div>
+        <div>
+          <div class="section-title">${dim.charAt(0).toUpperCase() + dim.slice(1)}</div>
+          <div class="section-label">${data.label}</div>
+        </div>
+      </div>`;
+    data.items.forEach((item, qi) => {
+      const key = `${dim}-${qi}`;
+      html += `<div class="question">
+        <div class="question-text">${item.q}</div>
+        <div class="options">`;
+      item.opts.forEach((opt, oi) => {
+        const sel = answers[key] === oi ? ' selected' : '';
+        html += `<button class="option${sel}" onclick="pick('${key}',${oi})">${opt}</button>`;
+      });
+      html += `</div></div>`;
+    });
+    html += `</div>`;
+  }
+  quiz.innerHTML = html;
+  updateBtn();
+}
+
+function pick(key, val) {
+  answers[key] = val;
+  render();
+}
+
+function updateBtn() {
+  const total = Object.keys(questions).length * 4;
+  const answered = Object.keys(answers).length;
+  const btn = document.getElementById('showResults');
+  btn.disabled = answered < total;
+  btn.textContent = answered < total
+    ? `Answer all questions (${answered}/${total})`
+    : 'See my results';
+}
+
+function getScore(dim) {
+  let total = 0;
+  for (let i = 0; i < 4; i++) {
+    total += (3 - (answers[`${dim}-${i}`] || 0));
+  }
+  return Math.round((total / 12) * 100);
+}
+
+function getLevel(score) {
+  if (score >= 75) return "Flourishing";
+  if (score >= 50) return "Steady";
+  if (score >= 25) return "Drifting";
+  return "Neglecting";
+}
+
+function showResults() {
+  const dims = ['physical','emotional','intellectual','spiritual'];
+  const scores = {};
+  dims.forEach(d => scores[d] = getScore(d));
+
+  let html = '<div class="results-title">Your whole person snapshot</div>';
+
+  dims.forEach(d => {
+    const pct = scores[d];
+    const level = getLevel(pct);
+    html += `<div class="continuum ${d}">
+      <div class="continuum-label">
+        <span class="continuum-name">${d.charAt(0).toUpperCase() + d.slice(1)}</span>
+        <span class="continuum-score">${level}</span>
+      </div>
+      <div class="track">
+        <div class="fill" style="width:${pct}%"></div>
+        <div class="marker" style="left:${pct}%"></div>
+      </div>
+      <div class="range-labels"><span>Neglect</span><span>Flourishing</span></div>
+    </div>`;
+  });
+
+  const low = dims.filter(d => scores[d] < 50);
+  if (low.length > 0) {
+    html += '<div class="suggestions"><div class="suggestions-title">Places to start</div>';
+    low.forEach(d => {
+      const picks = suggestions[d].slice(0, 2);
+      picks.forEach(s => {
+        html += `<div class="suggestion-card ${d}"><h3>${s.title}</h3><p>${s.text}</p></div>`;
+      });
+    });
+    html += '</div>';
+  } else {
+    html += `<div class="balanced-msg">You're tending all four dimensions. That's rare and worth protecting. Keep paying attention to whichever one is easiest to let slide.</div>`;
+  }
+
+  html += '<button class="restart-btn" onclick="restart()">Take it again</button>';
+
+  const el = document.getElementById('results');
+  el.innerHTML = html;
+  el.classList.add('visible');
+  el.scrollIntoView({ behavior: 'smooth' });
+}
+
+function restart() {
+  answers = {};
+  document.getElementById('results').classList.remove('visible');
+  document.getElementById('results').innerHTML = '';
+  render();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+render();
+</script>
+</body>
+</html>
