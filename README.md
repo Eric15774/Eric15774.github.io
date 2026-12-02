@@ -23,8 +23,10 @@ Live preview: **https://eric15774.github.io**
 │   └── index.html      Gridwork spreadsheet app
 ├── booklet-maker/
 │   └── index.html      Pocket Booklet Maker: lays out a small-page PDF 4-up for saddle-stitch printing
-└── wellness/
-    └── index.html      Whole Person Wellness Check: self-assessment across four dimensions of personhood
+├── wellness/
+│   └── index.html      Whole Person Wellness Check: self-assessment across four dimensions of personhood
+└── ruler-problem/
+    └── index.html      The Ruler Problem: simulation showing random sums converge to Euler's number e
 ```
 
 ---
@@ -36,6 +38,7 @@ Live preview: **https://eric15774.github.io**
 | Gridwork | [eric15774.github.io/gridwork](https://eric15774.github.io/gridwork/) | Browser-based spreadsheet app |
 | Pocket Booklet Maker | [eric15774.github.io/booklet-maker](https://eric15774.github.io/booklet-maker/) | Lays out a small-page PDF four to a side of letter paper for a folded, stapled booklet |
 | Whole Person Wellness Check | [eric15774.github.io/wellness](https://eric15774.github.io/wellness/) | Interactive self-assessment across four dimensions of personhood (physical, emotional, intellectual, spiritual) |
+| The Ruler Problem | [eric15774.github.io/ruler-problem](https://eric15774.github.io/ruler-problem/) | Simulation showing how random sums converge to Euler's number e |
 
 ---
 
