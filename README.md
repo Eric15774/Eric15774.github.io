@@ -21,8 +21,10 @@ Live preview: **https://eric15774.github.io**
 │   └── index.html      Useful links (weather, news, education, etc.)
 ├── gridwork/
 │   └── index.html      Gridwork spreadsheet app
-└── booklet-maker/
-    └── index.html      Pocket Booklet Maker: lays out a small-page PDF 4-up for saddle-stitch printing
+├── booklet-maker/
+│   └── index.html      Pocket Booklet Maker: lays out a small-page PDF 4-up for saddle-stitch printing
+└── wellness/
+    └── index.html      Whole Person Wellness Check: self-assessment across four dimensions of personhood
 ```
 
 ---
@@ -33,6 +35,7 @@ Live preview: **https://eric15774.github.io**
 |---|---|---|
 | Gridwork | [eric15774.github.io/gridwork](https://eric15774.github.io/gridwork/) | Browser-based spreadsheet app |
 | Pocket Booklet Maker | [eric15774.github.io/booklet-maker](https://eric15774.github.io/booklet-maker/) | Lays out a small-page PDF four to a side of letter paper for a folded, stapled booklet |
+| Whole Person Wellness Check | [eric15774.github.io/wellness](https://eric15774.github.io/wellness/) | Interactive self-assessment across four dimensions of personhood (physical, emotional, intellectual, spiritual) |
 
 ---
 
